@@ -27,6 +27,11 @@ def acceptable(text):
         return False
     if len(text) > MAX_CHARS:
         return False
+    # One sentence: it must close with a single terminal period and
+    # carry no other sentence-ender, so the pitch reads as one line
+    # spoken to the investor rather than two thoughts stapled together.
+    if text[-1] != "." or "!" in text or "?" in text:
+        return False
     return all(c.isprintable() for c in text)
 
 
